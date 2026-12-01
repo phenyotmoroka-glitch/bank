@@ -20,7 +20,7 @@ public class DashScreen
 	BorderPane.setAlignment(pagelbl, Pos.CENTER);
 					BorderPane.setMargin(pagelbl, new Insets(0, 0, 50, 0));
 					// BorderPane.setAlignment(nav, Pos.WEST);
-					BorderPane.setMargin(nav, new Insets(0, 0, 0, -30));
+					BorderPane.setMargin(nav, new Insets(-30, 0, 0, -30));
 					BorderPane.setMargin(dashboard, new Insets(0, 0, 0, 20));
 
 				pagelbl.setId("pagelbl");

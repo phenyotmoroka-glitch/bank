@@ -23,7 +23,7 @@ DashScreen dashView = new DashScreen();
  
         //scene
      
-    Scene scn = new Scene(dashView.root, 1080,720);
+    Scene scn = new Scene(logview.root, 1080,720);
     scn.getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
     
 

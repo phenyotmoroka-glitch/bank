@@ -37,7 +37,7 @@ public class RegScreen
 					txf2.setPromptText("Name");
 					txf3.setPromptText("Surname");
 					txf4.setPromptText("Omang or Passport ID");
-					txf5.setPromptText("email");
+					txf5.setPromptText("Email");
 			}
 
 
