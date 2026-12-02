@@ -16,6 +16,13 @@
 
      }
 
+     .card {
+    -fx-background-color: #44475a;
+    -fx-padding: 20;
+    -fx-background-radius: 8;
+    -fx-min-width: 150;
+}
+
 #welcome{ 
 -fx-font-size: 20px;
     

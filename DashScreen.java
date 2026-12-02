@@ -8,12 +8,17 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.Label;
+import javafx.scene.Node;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
+import java.util.Map;
 
-
-public class DashScreen
+public class DashScreen implements Screen
 {
 
+
+@Override
+public Parent getRoot(){return root;}
 		BorderPane root = new BorderPane();
 
 			public DashScreen(){
@@ -37,20 +42,44 @@ public class DashScreen
 							}
 
 
-			//header/navbar
-	private		Button unlog_btn = new Button("Logout");
-	private		Button oacc_btn = new Button("Open Account");
-	private		Button deposit_btn = new Button("Deposit");
-	private		Button withdraw_btn = new Button("Withdraw");
+			//fills the welcome name and the account cards (called after login and after every change)
+			public void loadDashboard(){
 
+				String name = Database.get_db_name();
+				welcomelbl.setText("Welcome, " + (name == null ? Controller.currentuser : name) + "!");   //name comes from currentuser
+
+				cardRow.getChildren().clear();
+
+				Map<String, Double> accs = Database.get_db_balances();
+
+				if (accs.isEmpty()){
+					cardRow.getChildren().add(new Label("No accounts yet. Click Open Account."));
+				}
+
+				for (Map.Entry<String, Double> acc : accs.entrySet()){     //loop
+					Label type = new Label(acc.getKey());
+					Label bal = new Label(String.format("P%.2f", acc.getValue()));
+					VBox card = new VBox(10, type, bal);
+					card.getStyleClass().add("card");   //style it in css with .card
+					cardRow.getChildren().add(card);
+				}
+			}
+
+
+			//header/navbar
+			Button unlog_btn = new Button("Logout");
+		Button oacc_btn = new Button("Open Account");
+		Button deposit_btn = new Button("Deposit");
+		Button withdraw_btn = new Button("Withdraw");
+Button transfer_btn = new Button("Transfer");
 private		Label pagelbl = new Label("Dashboard");
-	private 	VBox nav = new VBox(oacc_btn, deposit_btn, withdraw_btn, unlog_btn);
+	private 	VBox nav = new VBox(oacc_btn, deposit_btn, withdraw_btn, transfer_btn, unlog_btn);
 	
 	
 
 
 				//content
-	private Label welcomelbl = new Label("Welcome,    !");   //there should be a contantinator for  name
+	private Label welcomelbl = new Label("Welcome, Tester!");   //name comes from Controller.currentuser (see loadDashboard)
 
 
 
@@ -61,12 +90,10 @@ private		Label pagelbl = new Label("Dashboard");
 
 			//footer
 	private		Hyperlink link1 = new Hyperlink("History");
-	private		Hyperlink link2 = new Hyperlink("Settings");
+			Hyperlink link2 = new Hyperlink("Settings");
 	private		HBox dashlinks = new HBox(50, link1, link2);
 
 
 
 
 				}
-
-

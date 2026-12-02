@@ -1,4 +1,6 @@
 //view
+import javafx.scene.Parent;
+import org.mindrot.jbcrypt.BCrypt;//larp
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.BorderPane;
@@ -6,7 +8,6 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 		import javafx.scene.control.Separator;
-
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.Label;
@@ -14,9 +15,11 @@ import javafx.geometry.Pos;
 
 
 
-public class RegScreen
+public class RegScreen implements Screen
 {
 
+@Override
+public Parent getRoot(){return root;}
 			BorderPane root = new BorderPane();
 
 			public RegScreen(){
@@ -42,18 +45,19 @@ public class RegScreen
 
 
 			// Registration view
-	private		Button create_btn = new Button("Create");
+			Button create_btn = new Button("Create");
+			Hyperlink backlink = new Hyperlink("Back to Login");
 
 	private		Label pagelbl = new Label("Customer Registration");
 
 
-	private		PasswordField pswrd = new PasswordField();
-	private		TextField txf = new TextField();
-	private		TextField txf2 = new TextField();
-	private		TextField txf3 = new TextField();
-		private		TextField txf4 = new TextField();
-			private		TextField txf5 = new TextField();
-	private		VBox create = new VBox(20, txf2, txf3, txf4, txf5, txf, pswrd, create_btn);   //THERE SHOULD BE A LOOP,checks of these ae true
+			PasswordField pswrd = new PasswordField();
+			TextField txf = new TextField();
+			TextField txf2 = new TextField();
+			TextField txf3 = new TextField();
+			TextField txf4 = new TextField();
+			TextField txf5 = new TextField();
+	private		VBox create = new VBox(20, txf2, txf3, txf4, txf5, txf, pswrd, create_btn, backlink);   //THERE SHOULD BE A LOOP,checks of these ae true
 
 				
 

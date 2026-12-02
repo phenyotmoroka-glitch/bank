@@ -10,12 +10,14 @@ import javafx.scene.control.Hyperlink;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.Label;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
 
 
 
-public class LogScreen
+public class LogScreen implements Screen
 {
-
+@Override
+public Parent getRoot(){return root;}
 			 BorderPane root = new BorderPane();
 
 			public LogScreen(){
@@ -37,17 +39,17 @@ public class LogScreen
 
 
 			// Login view
-			private Button login_btn = new Button("Login");
+			 Button login_btn = new Button("Login");
 
 			private Label pagelbl = new Label("Customer Login");
 
-			private Hyperlink link1 = new Hyperlink("Forgot Password");
-			private Hyperlink link2 = new Hyperlink("Create Account");
-			private HBox loginlinks = new HBox(50, link1, link2);
+			// public Hyperlink link1 = new Hyperlink("Forgot Password");
+			public Hyperlink link2 = new Hyperlink("Create Account");
+			public HBox loginlinks = new HBox(50, link2);
 
 
-			private PasswordField pswrd = new PasswordField();
-			private TextField txf = new TextField();
+			 PasswordField pswrd = new PasswordField();
+			 TextField txf = new TextField();
 			private VBox login = new VBox(20, txf, pswrd, login_btn, loginlinks);
 
 				

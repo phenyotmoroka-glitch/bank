@@ -15,10 +15,11 @@ public void start(Stage window){
 LogScreen logview = new LogScreen();
 RegScreen regView = new RegScreen();
 DashScreen dashView = new DashScreen();
+SettScreen settView = new SettScreen();
 // OpenAccountScreen oAccView = new OpenAccountScreen();
 // DepositScreen depView = new DepositScreen();
 // WithdrawalScreen withView = new WithdrawalScreen();
-// TransferScreen transView = new TransferScreen();
+TransScreen transView = new TransScreen();
 // HistoryScreen hisView = new HistoryScreen();
  
         //scene
@@ -28,7 +29,7 @@ DashScreen dashView = new DashScreen();
     
 
 // new Controller(logview, regView, dashView, oAccView, depView, withView, transView, hisView, scn);
-    // new Controller(logview, scn);
+    new Controller(logview, scn, transView, dashView, regView, settView);
 
     window.setTitle("Banking App");
     window.setScene(scn);
